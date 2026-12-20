@@ -131,44 +131,44 @@
   </div>
 
   <!-- =========================================================
-       2. UPGRADED STICKY FROSTED-GLASS NAVIGATION HEADER
-          - Enlarged logo.jpg with fallback badge
-          - Scroll-spy desktop nav links
-          - Mobile hamburger drawer
-          - Thin scroll progress bar along bottom edge
+       2. SINGLE CLEAN STICKY HEADER BAR
+          - Left: logo.jpg (clean white bg, no duplicate text)
+          - Middle (desktop): Centered scroll-spy navigation links
+          - Right: Call Now button + mobile hamburger menu drawer
+          - Bottom edge: Thin scroll progress bar
        ========================================================= -->
-  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-3">
-      <!-- Left: Enlarged Brand Logo (No duplicate text) -->
-      <a href="#top" class="flex items-center shrink-0 min-w-0" aria-label="Future Tech Computer Institute Home">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-4">
+      <!-- Left: Brand Logo -->
+      <a href="#top" class="flex items-center shrink-0 min-w-0 bg-white" aria-label="Future Tech Computer Institute Home">
         <img
           src="logo.jpg"
           alt="Future Tech Computer Institute — Learn Today, Lead Tomorrow"
-          class="h-14 sm:h-16 md:h-20 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[360px] object-contain"
+          class="h-12 sm:h-20 md:h-24 w-auto max-w-[360px] sm:max-w-[330px] md:max-w-[480px] object-contain"
           onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
         />
-        <!-- Graceful Fallback Badge if logo.jpg fails to load -->
-        <span class="hidden inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 text-navy-900 font-extrabold text-sm sm:text-base">
-          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-brandBlue to-indigo-600 text-white flex items-center justify-center text-xs font-black">FT</span>
-          <span>Future Tech</span>
+        <!-- Fallback if logo.jpg is missing -->
+        <span class="hidden leading-tight">
+          <span class="block font-black text-lg sm:text-xl text-navy-900 tracking-tight">FUTURE TECH</span>
+          <span class="block text-[10px] sm:text-xs font-bold text-red-700 tracking-wider uppercase">Computer Institute</span>
         </span>
       </a>
 
-      <!-- Center: Scroll-Spy Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700 shrink-0 bg-slate-100/70 p-1 rounded-2xl border border-slate-200/60" aria-label="Primary Navigation">
-        <a href="#top" data-nav-link="top" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Home</a>
-        <a href="#courses" data-nav-link="courses" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Courses</a>
-        <a href="#gallery" data-nav-link="gallery" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Gallery</a>
-        <a href="#why-us" data-nav-link="why-us" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Why Us</a>
-        <a href="#faq" data-nav-link="faq" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">FAQ</a>
-        <a href="#contact" data-nav-link="contact" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Contact</a>
+      <!-- Middle: Centered Scroll-Spy Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-700 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/60" aria-label="Primary Navigation">
+        <a href="#courses" data-nav-link="courses" class="nav-link px-3 lg:px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue whitespace-nowrap">Courses</a>
+        <a href="#gallery" data-nav-link="gallery" class="nav-link px-3 lg:px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue whitespace-nowrap">Gallery</a>
+        <a href="#why-us" data-nav-link="why-us" class="nav-link px-3 lg:px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue whitespace-nowrap">Why Us</a>
+        <a href="#faq" data-nav-link="faq" class="nav-link px-3 lg:px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue whitespace-nowrap">FAQ</a>
+        <a href="#inquiry" data-nav-link="inquiry" class="nav-link px-3 lg:px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue whitespace-nowrap">Book Demo</a>
+        <a href="#contact" data-nav-link="contact" class="nav-link px-3 lg:px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue whitespace-nowrap">Contact</a>
       </nav>
 
       <!-- Right: Call CTA + Mobile Hamburger Button -->
       <div class="flex items-center gap-2 shrink-0">
         <a
           href="tel:+919036580455"
-          class="inline-flex items-center gap-2 bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all shrink-0"
+          class="inline-flex items-center gap-2 bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all shrink-0 whitespace-nowrap"
           aria-label="Call Future Tech Institute at 9036580455"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -182,7 +182,7 @@
         <button
           id="mobileMenuBtn"
           type="button"
-          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-navy-900 hover:bg-slate-50 transition-colors"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-navy-900 hover:bg-slate-50 transition-colors"
           aria-label="Toggle navigation menu"
           aria-expanded="false"
           aria-controls="mobileDrawer"
@@ -203,7 +203,7 @@
     <!-- Mobile Slide-Down Navigation Drawer -->
     <nav
       id="mobileDrawer"
-      class="hidden lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg"
+      class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg"
       aria-label="Mobile Navigation"
     >
       <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 gap-2 text-sm font-bold text-slate-700">
