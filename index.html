@@ -34,109 +34,222 @@
     };
   </script>
   <style>
-    /* Ensure crisp focus outlines for keyboard accessibility */
+    /* Crisp focus outlines for keyboard accessibility */
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid #facc15;
+      outline: 3px solid #2563eb;
       outline-offset: 2px;
     }
+
     /* Subtle pulse for live offer indicator */
     @keyframes softPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+      50% { opacity: 0.45; }
     }
     .animate-soft-pulse {
       animation: softPulse 2s ease-in-out infinite;
     }
+
+    /* Soft radial mesh background for hero */
+    .hero-mesh {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(186, 230, 253, 0.55) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(199, 210, 254, 0.5) 0px, transparent 50%),
+        radial-gradient(at 60% 85%, rgba(254, 240, 138, 0.35) 0px, transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #f0f9ff 55%, #eef2ff 100%);
+    }
+
+    /* Scroll reveal fade-up animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth accordion content transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Hide scrollbar on thumbnail strip while keeping swipe */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .animate-soft-pulse {
+        animation: none;
+      }
+    }
   </style>
 </head>
-<body class="font-sans text-slate-800 bg-white antialiased text-base leading-relaxed pb-20 md:pb-0">
+<body class="font-sans text-slate-700 bg-white antialiased text-base leading-relaxed pb-20 md:pb-0">
 
   <!-- =========================================================
-       TOP OFFER ANNOUNCEMENT BAR
+       1. TOP OFFER ANNOUNCEMENT BAR
        NOTE: Update dates below as needed.
        Print flyer alternative date: "31st December to 25th January"
        ========================================================= -->
-  <div class="bg-brandGold text-navy-900 text-sm font-bold text-center px-4 py-2.5" role="region" aria-label="Limited Time Launch Offer">
+  <div class="bg-gradient-to-r from-amber-300 via-brandGold to-amber-300 text-navy-900 text-sm font-bold text-center px-4 py-2.5 border-b border-amber-400/40" role="region" aria-label="Limited Time Launch Offer">
     <span class="inline-flex items-center justify-center flex-wrap gap-x-2 gap-y-1">
       <span class="inline-block w-2 h-2 rounded-full bg-red-600 animate-soft-pulse" aria-hidden="true"></span>
       <span>Limited Time Launch Offer: Any Course Only <strong>₹1300</strong></span>
-      <span class="hidden sm:inline" aria-hidden="true">|</span>
+      <span class="hidden sm:inline text-amber-800/60" aria-hidden="true">|</span>
       <!-- Offer Date: Change to "31st December to 25th January" if matching the print flyer -->
-      <span class="bg-navy-900 text-brandGold px-2.5 py-0.5 rounded-full text-xs uppercase tracking-wide">
+      <span class="bg-navy-900 text-brandGold px-2.5 py-0.5 rounded-full text-xs uppercase tracking-wide shadow-sm">
         1st December to 25th December 2026
       </span>
     </span>
   </div>
 
   <!-- =========================================================
-       1. STICKY TOP HEADER
+       2. UPGRADED STICKY FROSTED-GLASS NAVIGATION HEADER
+          - Enlarged logo.jpg with fallback badge
+          - Scroll-spy desktop nav links
+          - Mobile hamburger drawer
+          - Thin scroll progress bar along bottom edge
        ========================================================= -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo & Name -->
-      <a href="#top" class="flex items-center gap-3 group" aria-label="Future Tech Computer Institute Home">
-        <div class="w-10 h-10 rounded-xl bg-navy-900 text-brandGold flex items-center justify-center shrink-0 shadow-sm group-hover:bg-navy-800 transition-colors">
-          <!-- Inline SVG Logo Mark -->
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-            <path d="M9 10l2 2 4-4"></path>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <span class="block font-extrabold text-navy-900 text-sm sm:text-base tracking-tight">FUTURE TECH</span>
-          <span class="block text-xs font-semibold text-brandBlue">Computer Institute</span>
-        </div>
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-3">
+      <!-- Left: Enlarged Brand Logo (No duplicate text) -->
+      <a href="#top" class="flex items-center shrink-0 min-w-0" aria-label="Future Tech Computer Institute Home">
+        <img
+          src="logo.jpg"
+          alt="Future Tech Computer Institute — Learn Today, Lead Tomorrow"
+          class="h-14 sm:h-16 md:h-20 w-auto max-w-[220px] sm:max-w-[300px] md:max-w-[360px] object-contain"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <!-- Graceful Fallback Badge if logo.jpg fails to load -->
+        <span class="hidden inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 text-navy-900 font-extrabold text-sm sm:text-base">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-brandBlue to-indigo-600 text-white flex items-center justify-center text-xs font-black">FT</span>
+          <span>Future Tech</span>
+        </span>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700" aria-label="Primary Navigation">
-        <a href="#courses" class="hover:text-brandBlue transition-colors">Courses</a>
-        <a href="#why-us" class="hover:text-brandBlue transition-colors">Why Us</a>
-        <a href="#inquiry" class="hover:text-brandBlue transition-colors">Book Demo</a>
-        <a href="#contact" class="hover:text-brandBlue transition-colors">Contact</a>
+      <!-- Center: Scroll-Spy Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700 shrink-0 bg-slate-100/70 p-1 rounded-2xl border border-slate-200/60" aria-label="Primary Navigation">
+        <a href="#top" data-nav-link="top" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Home</a>
+        <a href="#courses" data-nav-link="courses" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Courses</a>
+        <a href="#gallery" data-nav-link="gallery" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Gallery</a>
+        <a href="#why-us" data-nav-link="why-us" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Why Us</a>
+        <a href="#faq" data-nav-link="faq" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">FAQ</a>
+        <a href="#contact" data-nav-link="contact" class="nav-link px-3.5 py-2 rounded-xl transition-all hover:text-brandBlue">Contact</a>
       </nav>
 
-      <!-- Prominent Header Call CTA -->
-      <a
-        href="tel:+919036580455"
-        class="inline-flex items-center gap-2 bg-brandBlue hover:bg-navy-800 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition-colors shrink-0"
-        aria-label="Call Future Tech Computer Institute at 9036580455"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-        </svg>
-        <span class="hidden sm:inline">Call Now</span>
-        <span class="sm:hidden">Call</span>
-      </a>
+      <!-- Right: Call CTA + Mobile Hamburger Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="tel:+919036580455"
+          class="inline-flex items-center gap-2 bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition-all shrink-0"
+          aria-label="Call Future Tech Institute at 9036580455"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="hidden sm:inline">Call Now</span>
+          <span class="sm:hidden">Call</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 bg-white text-navy-900 hover:bg-slate-50 transition-colors"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg id="menuIconOpen" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <svg id="menuIconClose" class="hidden w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Navigation Drawer -->
+    <nav
+      id="mobileDrawer"
+      class="hidden lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg"
+      aria-label="Mobile Navigation"
+    >
+      <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 gap-2 text-sm font-bold text-slate-700">
+        <a href="#top" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-brandBlue transition-colors">Home</a>
+        <a href="#courses" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-brandBlue transition-colors">Courses</a>
+        <a href="#gallery" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-brandBlue transition-colors">Gallery</a>
+        <a href="#why-us" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-brandBlue transition-colors">Why Us</a>
+        <a href="#faq" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-brandBlue transition-colors">FAQ</a>
+        <a href="#contact" class="mobile-nav-link px-4 py-3 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-brandBlue transition-colors">Contact</a>
+        <a href="#inquiry" class="mobile-nav-link col-span-2 text-center px-4 py-3.5 rounded-xl bg-gradient-to-r from-amber-300 to-brandGold text-navy-900 font-extrabold shadow-sm mt-1">
+          Book Free Demo (₹1300 Offer)
+        </a>
+      </div>
+    </nav>
+
+    <!-- Thin Scroll Progress Bar -->
+    <div class="w-full h-[3px] bg-slate-100 overflow-hidden" aria-hidden="true">
+      <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-brandBlue via-indigo-500 to-brandGold transition-[width] duration-75"></div>
     </div>
   </header>
 
   <main id="top">
     <!-- =========================================================
-         2. HERO SECTION
+         3. INTERACTIVE HERO SECTION WITH HIGHLIGHT SLIDESHOW
          ========================================================= -->
-    <section class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-brandBlue text-white overflow-hidden">
-      <!-- Decorative background circles -->
-      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brandGold/10 blur-3xl" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400/15 blur-3xl" aria-hidden="true"></div>
+    <section class="relative hero-mesh text-navy-900 overflow-hidden border-b border-blue-100/80">
+      <!-- Soft blurred pastel mesh orbs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sky-200/40 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-indigo-200/35 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-amber-100/40 blur-3xl" aria-hidden="true"></div>
 
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <!-- Hero Text & CTAs -->
-          <div class="lg:col-span-7 space-y-6">
+          <!-- Left Column: Hero Text & CTAs -->
+          <div class="lg:col-span-7 space-y-6 reveal is-visible">
             <!-- Trust Badges -->
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur border border-white/25 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
-                <svg class="w-4 h-4 text-brandGold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <span class="inline-flex items-center gap-1.5 bg-white/85 backdrop-blur border border-blue-200 text-navy-900 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+                <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"></path>
                 </svg>
                 ISO 9001 Certified
               </span>
-              <span class="inline-flex items-center gap-1.5 bg-brandGold/20 border border-brandGold/40 text-brandGold text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <span class="inline-flex items-center gap-1.5 bg-amber-50/95 backdrop-blur border border-amber-300/80 text-amber-900 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+                <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                   <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
@@ -145,15 +258,15 @@
             </div>
 
             <div class="space-y-3">
-              <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+              <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-black tracking-tight leading-[1.1] text-navy-900">
                 Future Tech <br class="hidden sm:block" />
-                <span class="text-brandGold">Computer Institute</span>
+                <span class="bg-gradient-to-r from-brandBlue via-indigo-600 to-sky-500 bg-clip-text text-transparent">Computer Institute</span>
               </h1>
-              <p class="text-lg sm:text-xl font-semibold text-blue-100 italic">
+              <p class="text-lg sm:text-xl font-semibold text-indigo-700 italic">
                 &ldquo;Learn Today, Lead Tomorrow&rdquo;
               </p>
-              <p class="text-base sm:text-lg text-slate-200 max-w-xl">
-                Basic to Master Courses <span class="text-brandGold font-bold px-1">|</span> For 10th to Degree Students. Practical lab training in Vijayapur to build real computer skills for jobs and higher studies.
+              <p class="text-base sm:text-lg text-slate-600 max-w-xl">
+                Basic to Master Courses <span class="text-amber-500 font-bold px-1">|</span> For 10th to Degree Students. Practical lab training in Vijayapur to build real computer skills for jobs and higher studies.
               </p>
             </div>
 
@@ -163,7 +276,7 @@
                 href="https://wa.me/919036580455?text=Hi%20Future%20Tech%20Computer%20Institute%2C%20I%20want%20details%20about%20the%20%E2%82%B91300%20launch%20offer."
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-green-700 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg shadow-green-900/30 transition-all hover:-translate-y-0.5"
+                class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-whatsapp hover:from-emerald-700 hover:to-green-700 text-white font-bold text-base px-6 py-4 rounded-xl shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5"
                 aria-label="Chat with Future Tech Computer Institute on WhatsApp"
               >
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -174,7 +287,7 @@
 
               <a
                 href="tel:+919036580455"
-                class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-100 text-navy-900 font-bold text-base px-6 py-4 rounded-xl shadow-lg transition-all hover:-translate-y-0.5"
+                class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-blue-50 text-navy-900 border border-slate-200 font-bold text-base px-6 py-4 rounded-xl shadow-md shadow-slate-200/60 transition-all hover:-translate-y-0.5"
                 aria-label="Call 9036580455 now"
               >
                 <svg class="w-5 h-5 text-brandBlue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -185,8 +298,8 @@
             </div>
 
             <!-- Walk-in Quick Address -->
-            <p class="text-sm text-blue-100 flex items-start gap-2 pt-1">
-              <svg class="w-5 h-5 text-brandGold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <p class="text-sm text-slate-600 flex items-start gap-2 pt-1 font-medium">
+              <svg class="w-5 h-5 text-brandBlue shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
@@ -194,48 +307,200 @@
             </p>
           </div>
 
-          <!-- Launch Offer Card -->
-          <div class="lg:col-span-5">
-            <div class="bg-white text-navy-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-brandGold relative">
-              <div class="inline-block bg-red-600 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
-                Admission Open &bull; Limited Time
+          <!-- Right Column: Interactive Auto-Playing Hero Slideshow -->
+          <div class="lg:col-span-5 reveal is-visible">
+            <div
+              id="heroCarousel"
+              class="relative bg-white/95 backdrop-blur-xl text-navy-900 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(37,99,235,0.12)] border border-blue-100 ring-2 ring-brandGold/70 overflow-hidden"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Institute Highlights Slideshow"
+            >
+              <!-- Slides Wrapper -->
+              <div id="heroSlidesTrack" class="relative min-h-[340px] sm:min-h-[360px]">
+                <!-- Slide 1: Launch Offer -->
+                <div class="hero-slide transition-all duration-500 ease-out opacity-100 translate-x-0" data-hero-slide="0" aria-hidden="false">
+                  <div class="inline-block bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-4">
+                    Admission Open &bull; Limited Time
+                  </div>
+                  <h2 class="text-2xl font-extrabold text-navy-900">Launch Offer</h2>
+                  <p class="text-slate-600 text-sm mt-1">Any Computer Course at a special introductory fee:</p>
+
+                  <div class="my-5 flex items-baseline gap-2 bg-gradient-to-br from-sky-50 via-white to-indigo-50 border border-blue-100 rounded-2xl p-5 justify-center shadow-inner">
+                    <span class="text-2xl font-bold text-slate-600">Only</span>
+                    <span class="text-5xl sm:text-6xl font-black bg-gradient-to-r from-brandBlue to-indigo-600 bg-clip-text text-transparent tracking-tight">₹1300</span>
+                  </div>
+
+                  <!-- Alternative print flyer date: "31st December to 25th January" -->
+                  <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/80 rounded-xl p-3.5 text-center mb-5">
+                    <p class="text-xs uppercase tracking-wider text-brandBlue font-extrabold">Valid Dates</p>
+                    <p class="text-base font-extrabold text-navy-900 mt-0.5">1st December to 25th December 2026</p>
+                  </div>
+
+                  <a
+                    href="#inquiry"
+                    class="block w-full text-center bg-gradient-to-r from-amber-300 via-brandGold to-amber-400 hover:from-amber-400 hover:to-amber-500 text-navy-900 font-extrabold text-base py-3.5 rounded-xl shadow-md shadow-amber-400/25 transition-all"
+                  >
+                    Reserve Your Seat Now &darr;
+                  </a>
+                </div>
+
+                <!-- Slide 2: Practical Lab Training -->
+                <div class="hero-slide transition-all duration-500 ease-out opacity-0 pointer-events-none absolute inset-0 translate-x-6" data-hero-slide="1" aria-hidden="true">
+                  <div class="inline-block bg-gradient-to-r from-brandBlue to-indigo-600 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-4">
+                    Hands-On Daily Practice
+                  </div>
+                  <h2 class="text-2xl font-extrabold text-navy-900">Practical Lab Training</h2>
+                  <p class="text-slate-600 text-sm mt-1">Modern desktop workstations with personal 1-on-1 faculty guidance.</p>
+
+                  <div class="my-5 rounded-2xl overflow-hidden border border-blue-100 bg-gradient-to-br from-sky-50 to-indigo-50 p-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-white text-brandBlue shadow-sm flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                          <line x1="8" y1="21" x2="16" y2="21"></line>
+                          <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                      </span>
+                      <span class="text-sm font-bold text-navy-900">Dedicated Individual Computer Systems</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-white text-indigo-600 shadow-sm flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                      </span>
+                      <span class="text-sm font-bold text-navy-900">Real-World Projects &amp; Daily Assignments</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-white text-emerald-600 shadow-sm flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                      </span>
+                      <span class="text-sm font-bold text-navy-900">Small Batches for 1-on-1 Support</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href="#gallery"
+                    class="block w-full text-center bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-base py-3.5 rounded-xl shadow-md shadow-blue-600/20 transition-all"
+                  >
+                    Tour Our Lab Gallery &rarr;
+                  </a>
+                </div>
+
+                <!-- Slide 3: 100% Job Assistance -->
+                <div class="hero-slide transition-all duration-500 ease-out opacity-0 pointer-events-none absolute inset-0 translate-x-6" data-hero-slide="2" aria-hidden="true">
+                  <div class="inline-block bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-4">
+                    Career Readiness
+                  </div>
+                  <h2 class="text-2xl font-extrabold text-navy-900">100% Job Assistance</h2>
+                  <p class="text-slate-600 text-sm mt-1">We prepare you to step confidently into office &amp; tech jobs.</p>
+
+                  <div class="my-5 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-sky-50 p-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-white text-emerald-600 shadow-sm flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                      </span>
+                      <span class="text-sm font-bold text-navy-900">Professional Resume Building</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-white text-brandBlue shadow-sm flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                      </span>
+                      <span class="text-sm font-bold text-navy-900">Mock Interviews &amp; Communication Tips</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="w-10 h-10 rounded-xl bg-white text-amber-600 shadow-sm flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="8.5" cy="7" r="4"></circle>
+                          <polyline points="17 11 19 13 23 9"></polyline>
+                        </svg>
+                      </span>
+                      <span class="text-sm font-bold text-navy-900">Local Employer Referrals in Vijayapur</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href="#courses"
+                    class="block w-full text-center bg-gradient-to-r from-emerald-600 to-whatsapp hover:from-emerald-700 hover:to-green-700 text-white font-extrabold text-base py-3.5 rounded-xl shadow-md shadow-emerald-600/20 transition-all"
+                  >
+                    Explore Job-Ready Courses &rarr;
+                  </a>
+                </div>
+
+                <!-- Slide 4: Flexible Batches -->
+                <div class="hero-slide transition-all duration-500 ease-out opacity-0 pointer-events-none absolute inset-0 translate-x-6" data-hero-slide="3" aria-hidden="true">
+                  <div class="inline-block bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm mb-4">
+                    Student-Friendly Timings
+                  </div>
+                  <h2 class="text-2xl font-extrabold text-navy-900">Flexible Batches</h2>
+                  <p class="text-slate-600 text-sm mt-1">Designed for 10th, PUC, Degree students &amp; working job seekers.</p>
+
+                  <div class="my-5 grid grid-cols-1 gap-2.5">
+                    <div class="flex items-center justify-between bg-amber-50/90 border border-amber-200 rounded-xl px-4 py-3">
+                      <span class="font-extrabold text-navy-900 text-sm">Morning Batch</span>
+                      <span class="text-xs font-bold text-amber-800 bg-white px-2.5 py-1 rounded-full">Ideal before college</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-sky-50/90 border border-sky-200 rounded-xl px-4 py-3">
+                      <span class="font-extrabold text-navy-900 text-sm">Afternoon Batch</span>
+                      <span class="text-xs font-bold text-brandBlue bg-white px-2.5 py-1 rounded-full">Calm lab hours</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-indigo-50/90 border border-indigo-200 rounded-xl px-4 py-3">
+                      <span class="font-extrabold text-navy-900 text-sm">Evening Batch</span>
+                      <span class="text-xs font-bold text-indigo-700 bg-white px-2.5 py-1 rounded-full">After school / work</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href="#inquiry"
+                    class="block w-full text-center bg-gradient-to-r from-indigo-600 to-brandBlue hover:from-indigo-700 hover:to-blue-700 text-white font-extrabold text-base py-3.5 rounded-xl shadow-md shadow-indigo-600/20 transition-all"
+                  >
+                    Choose Your Batch &darr;
+                  </a>
+                </div>
               </div>
-              <h2 class="text-2xl font-extrabold text-navy-900">Launch Offer</h2>
-              <p class="text-slate-600 text-sm mt-1">Any Computer Course at a special introductory fee:</p>
 
-              <div class="my-5 flex items-baseline gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-5 justify-center">
-                <span class="text-2xl font-bold text-slate-700">Only</span>
-                <span class="text-5xl sm:text-6xl font-black text-brandBlue tracking-tight">₹1300</span>
+              <!-- Carousel Controls Bar -->
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <button
+                  id="heroPrevBtn"
+                  type="button"
+                  class="w-9 h-9 rounded-full bg-slate-100 hover:bg-blue-100 text-navy-900 hover:text-brandBlue flex items-center justify-center transition-colors"
+                  aria-label="Previous highlight slide"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+
+                <!-- Dot Indicators -->
+                <div class="flex items-center gap-2" role="tablist" aria-label="Slide selector">
+                  <button type="button" class="hero-dot w-7 h-2.5 rounded-full bg-brandBlue transition-all" data-hero-dot="0" aria-label="Slide 1: Launch Offer" aria-selected="true"></button>
+                  <button type="button" class="hero-dot w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-blue-300 transition-all" data-hero-dot="1" aria-label="Slide 2: Practical Lab Training" aria-selected="false"></button>
+                  <button type="button" class="hero-dot w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-blue-300 transition-all" data-hero-dot="2" aria-label="Slide 3: 100% Job Assistance" aria-selected="false"></button>
+                  <button type="button" class="hero-dot w-2.5 h-2.5 rounded-full bg-slate-300 hover:bg-blue-300 transition-all" data-hero-dot="3" aria-label="Slide 4: Flexible Batches" aria-selected="false"></button>
+                </div>
+
+                <button
+                  id="heroNextBtn"
+                  type="button"
+                  class="w-9 h-9 rounded-full bg-slate-100 hover:bg-blue-100 text-navy-900 hover:text-brandBlue flex items-center justify-center transition-colors"
+                  aria-label="Next highlight slide"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
               </div>
-
-              <!-- Offer Dates -->
-              <!-- Alternative print flyer date: "31st December to 25th January" -->
-              <div class="bg-navy-900 text-white rounded-xl p-4 text-center mb-5">
-                <p class="text-xs uppercase tracking-wider text-brandGold font-bold">Valid Dates</p>
-                <p class="text-base sm:text-lg font-extrabold mt-0.5">1st December to 25th December 2026</p>
-              </div>
-
-              <ul class="space-y-2.5 text-sm text-slate-700 font-medium mb-6">
-                <li class="flex items-center gap-2.5">
-                  <svg class="w-5 h-5 text-whatsapp shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  12 Industry-Ready Courses Available
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <svg class="w-5 h-5 text-whatsapp shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  Hands-on Practical Lab Training
-                </li>
-                <li class="flex items-center gap-2.5">
-                  <svg class="w-5 h-5 text-whatsapp shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  Morning, Afternoon &amp; Evening Batches
-                </li>
-              </ul>
-
-              <a
-                href="#inquiry"
-                class="block w-full text-center bg-brandGold hover:bg-yellow-400 text-navy-900 font-extrabold text-base py-3.5 rounded-xl shadow transition-colors"
-              >
-                Reserve Your Seat Now &darr;
-              </a>
             </div>
           </div>
 
@@ -244,26 +509,45 @@
     </section>
 
     <!-- =========================================================
-         3. COURSES SECTION (4 Scannable Cards)
+         4. INTERACTIVE COURSE EXPLORER WITH FILTER TABS
          ========================================================= -->
-    <section id="courses" class="py-16 sm:py-20 bg-slate-50">
+    <section id="courses" class="py-16 sm:py-20 bg-gradient-to-b from-white via-slate-50/70 to-sky-50/40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-center max-w-2xl mx-auto mb-8 reveal">
           <span class="text-brandBlue font-bold text-sm uppercase tracking-wider">Our Programs</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
             Basic to Master Courses
           </h2>
           <p class="text-slate-600 mt-3 text-base sm:text-lg">
-            Choose any course under the <strong class="text-navy-900">₹1300 Launch Offer</strong>. Tap &ldquo;Book Free Demo&rdquo; on any category to reserve a trial class.
+            Choose any course under the <strong class="text-navy-900">₹1300 Launch Offer</strong>. Filter by category or tap &ldquo;Book Free Demo&rdquo; to reserve a trial class.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Filter Tab Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 reveal" role="tablist" aria-label="Filter courses by category">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="course-filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-gradient-to-r from-brandBlue to-indigo-600 text-white shadow-md shadow-blue-600/20">
+            All Courses
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="office" class="course-filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-brandBlue">
+            Office &amp; Accounting
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="design" class="course-filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-brandBlue">
+            Graphic Design
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="coding" class="course-filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-brandBlue">
+            Digital &amp; Coding
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="language" class="course-filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-brandBlue">
+            Language &amp; Typing
+          </button>
+        </div>
+
+        <div id="courseGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
 
           <!-- Card 1: Office & Accounting -->
-          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <article data-category="office" class="course-card reveal bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(37,99,235,0.12)] hover:-translate-y-1 hover:border-blue-200 transition-all flex flex-col">
             <div class="flex items-start gap-4 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-blue-100 text-brandBlue flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-sky-100 text-brandBlue border border-blue-200/60 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                   <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
@@ -275,10 +559,10 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-blue-50 text-navy-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-full">MS-Office</span>
-              <span class="bg-blue-50 text-navy-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-full">Adv. Excel</span>
-              <span class="bg-blue-50 text-navy-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-full">Tally</span>
-              <span class="bg-blue-50 text-navy-800 border border-blue-200 text-xs font-bold px-3 py-1.5 rounded-full">GST</span>
+              <span class="bg-blue-50 text-navy-800 border border-blue-200/80 text-xs font-bold px-3 py-1.5 rounded-full">MS-Office</span>
+              <span class="bg-blue-50 text-navy-800 border border-blue-200/80 text-xs font-bold px-3 py-1.5 rounded-full">Adv. Excel</span>
+              <span class="bg-blue-50 text-navy-800 border border-blue-200/80 text-xs font-bold px-3 py-1.5 rounded-full">Tally</span>
+              <span class="bg-blue-50 text-navy-800 border border-blue-200/80 text-xs font-bold px-3 py-1.5 rounded-full">GST</span>
             </div>
             <p class="text-slate-600 text-sm sm:text-base mb-6 flex-grow">
               Master documents, spreadsheets, formulas, pivot tables, business accounting, and GST billing workflows used across companies.
@@ -286,16 +570,16 @@
             <button
               type="button"
               data-course="MS-Office"
-              class="book-demo-btn w-full bg-navy-900 hover:bg-brandBlue text-white font-bold text-sm py-3.5 rounded-xl transition-colors"
+              class="book-demo-btn w-full bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-sm transition-all"
             >
               Book Free Demo
             </button>
           </article>
 
           <!-- Card 2: Graphic Design -->
-          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <article data-category="design" class="course-card reveal bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(245,158,11,0.14)] hover:-translate-y-1 hover:border-amber-200 transition-all flex flex-col">
             <div class="flex items-start gap-4 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-100 text-amber-700 border border-amber-200/60 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
                   <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
@@ -309,10 +593,10 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold px-3 py-1.5 rounded-full">CorelDRAW</span>
-              <span class="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold px-3 py-1.5 rounded-full">Photoshop CC 2026</span>
-              <span class="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold px-3 py-1.5 rounded-full">Illustrator</span>
-              <span class="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold px-3 py-1.5 rounded-full">InDesign</span>
+              <span class="bg-amber-50 text-amber-900 border border-amber-200/80 text-xs font-bold px-3 py-1.5 rounded-full">CorelDRAW</span>
+              <span class="bg-amber-50 text-amber-900 border border-amber-200/80 text-xs font-bold px-3 py-1.5 rounded-full">Photoshop CC 2026</span>
+              <span class="bg-amber-50 text-amber-900 border border-amber-200/80 text-xs font-bold px-3 py-1.5 rounded-full">Illustrator</span>
+              <span class="bg-amber-50 text-amber-900 border border-amber-200/80 text-xs font-bold px-3 py-1.5 rounded-full">InDesign</span>
             </div>
             <p class="text-slate-600 text-sm sm:text-base mb-6 flex-grow">
               Hands-on training in photo editing, vector illustration, visiting cards, flex banners, magazines, and professional layout design.
@@ -320,16 +604,16 @@
             <button
               type="button"
               data-course="Photoshop CC 2026"
-              class="book-demo-btn w-full bg-navy-900 hover:bg-brandBlue text-white font-bold text-sm py-3.5 rounded-xl transition-colors"
+              class="book-demo-btn w-full bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-sm transition-all"
             >
               Book Free Demo
             </button>
           </article>
 
           <!-- Card 3: Digital & Coding -->
-          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <article data-category="coding" class="course-card reveal bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(16,185,129,0.14)] hover:-translate-y-1 hover:border-emerald-200 transition-all flex flex-col">
             <div class="flex items-start gap-4 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="16 18 22 12 16 6"></polyline>
                   <polyline points="8 6 2 12 8 18"></polyline>
@@ -341,9 +625,9 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold px-3 py-1.5 rounded-full">Programming</span>
-              <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold px-3 py-1.5 rounded-full">Canva</span>
-              <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold px-3 py-1.5 rounded-full">ChatGPT</span>
+              <span class="bg-emerald-50 text-emerald-900 border border-emerald-200/80 text-xs font-bold px-3 py-1.5 rounded-full">Programming</span>
+              <span class="bg-emerald-50 text-emerald-900 border border-emerald-200/80 text-xs font-bold px-3 py-1.5 rounded-full">Canva</span>
+              <span class="bg-emerald-50 text-emerald-900 border border-emerald-200/80 text-xs font-bold px-3 py-1.5 rounded-full">ChatGPT</span>
             </div>
             <p class="text-slate-600 text-sm sm:text-base mb-6 flex-grow">
               Learn coding fundamentals alongside fast social media design with Canva and smart AI productivity skills using ChatGPT.
@@ -351,16 +635,16 @@
             <button
               type="button"
               data-course="Programming"
-              class="book-demo-btn w-full bg-navy-900 hover:bg-brandBlue text-white font-bold text-sm py-3.5 rounded-xl transition-colors"
+              class="book-demo-btn w-full bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-sm transition-all"
             >
               Book Free Demo
             </button>
           </article>
 
           <!-- Card 4: Language & Typing -->
-          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <article data-category="language" class="course-card reveal bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(99,102,241,0.14)] hover:-translate-y-1 hover:border-indigo-200 transition-all flex flex-col">
             <div class="flex items-start gap-4 mb-4">
-              <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-100 text-indigo-700 border border-indigo-200/60 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
                   <line x1="6" y1="8" x2="6" y2="8"></line>
@@ -376,8 +660,8 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-bold px-3 py-1.5 rounded-full">Kannada</span>
-              <span class="bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-bold px-3 py-1.5 rounded-full">DDP Nudi</span>
+              <span class="bg-indigo-50 text-indigo-900 border border-indigo-200/80 text-xs font-bold px-3 py-1.5 rounded-full">Kannada</span>
+              <span class="bg-indigo-50 text-indigo-900 border border-indigo-200/80 text-xs font-bold px-3 py-1.5 rounded-full">DDP Nudi</span>
             </div>
             <p class="text-slate-600 text-sm sm:text-base mb-6 flex-grow">
               Build speed and accuracy in Kannada typing and DDP Nudi for official documentation, DTP centers, and competitive exams.
@@ -385,7 +669,7 @@
             <button
               type="button"
               data-course="DDP Nudi"
-              class="book-demo-btn w-full bg-navy-900 hover:bg-brandBlue text-white font-bold text-sm py-3.5 rounded-xl transition-colors"
+              class="book-demo-btn w-full bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm py-3.5 rounded-xl shadow-sm transition-all"
             >
               Book Free Demo
             </button>
@@ -396,11 +680,144 @@
     </section>
 
     <!-- =========================================================
-         4. WHY CHOOSE US / TRUST SECTION
+         5. INTERACTIVE CAMPUS & LAB PHOTO SLIDESHOW + LIGHTBOX
+            IMPORTANT: Keep these 4 image files in the exact same
+            folder as index.html:
+            - classroom.jpg
+            - instructor.jpg
+            - handson.jpg
+            - guidedlab.jpg
          ========================================================= -->
-    <section id="why-us" class="py-16 sm:py-20 bg-white">
+    <section id="gallery" class="py-16 sm:py-20 bg-gradient-to-b from-sky-50/40 via-white to-white border-t border-slate-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="text-brandBlue font-bold text-sm uppercase tracking-wider">Inside Future Tech</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+            Campus &amp; Lab Gallery
+          </h2>
+          <p class="text-slate-600 mt-3 text-base sm:text-lg">
+            Inside our computer lab and classroom sessions in Vijayapur. Tap the photo to view full screen.
+          </p>
+        </div>
+
+        <!-- Main Interactive Slideshow Viewer -->
+        <div class="reveal bg-white rounded-3xl border border-slate-200/80 shadow-[0_16px_48px_rgba(15,23,42,0.06)] overflow-hidden">
+          <div id="galleryStage" class="relative aspect-[16/10] w-full bg-slate-100 overflow-hidden group">
+            <!-- Main Slide Button (Opens Lightbox) -->
+            <button
+              id="galleryMainTrigger"
+              type="button"
+              class="block w-full h-full text-left focus:outline-none cursor-zoom-in"
+              aria-label="Open full-screen photo view"
+            >
+              <img
+                id="galleryMainImg"
+                src="classroom.jpg"
+                alt="Students practicing on computers in the Future Tech Computer Institute lab"
+                class="w-full h-full object-cover transition-all duration-500"
+              />
+              <!-- Fallback card if image is missing -->
+              <div id="galleryMainFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-50 to-blue-50 text-slate-600">
+                <svg class="w-12 h-12 mb-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <p id="galleryFallbackTitle" class="text-base font-bold text-navy-900">Photo: classroom.jpg</p>
+                <p class="text-xs text-slate-500 mt-1 max-w-xs">Place this image file in the same folder as index.html to display it here.</p>
+              </div>
+            </button>
+
+            <!-- Prev / Next Arrows -->
+            <button
+              id="galleryPrevBtn"
+              type="button"
+              class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-navy-900 shadow-lg flex items-center justify-center transition-all hover:scale-105"
+              aria-label="Previous gallery photo"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <button
+              id="galleryNextBtn"
+              type="button"
+              class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-navy-900 shadow-lg flex items-center justify-center transition-all hover:scale-105"
+              aria-label="Next gallery photo"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Top-right counter & Play/Pause badge -->
+            <div class="absolute top-3 sm:top-4 right-3 sm:right-4 flex items-center gap-2">
+              <button
+                id="galleryAutoBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 bg-navy-900/75 hover:bg-navy-900 text-white backdrop-blur text-xs font-bold px-3 py-1.5 rounded-full transition-colors"
+                aria-label="Pause gallery slideshow"
+              >
+                <span id="galleryAutoLabel">Pause</span>
+              </button>
+              <span id="galleryCounterBadge" class="bg-navy-900/75 text-white backdrop-blur text-xs font-bold px-3 py-1.5 rounded-full">
+                1 / 4
+              </span>
+            </div>
+          </div>
+
+          <!-- Caption Bar -->
+          <div class="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-slate-100 bg-white">
+            <p id="galleryMainCaption" class="font-extrabold text-navy-900 text-base sm:text-lg">
+              Computer Lab &amp; Practical Session
+            </p>
+            <button
+              id="galleryExpandBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-brandBlue hover:text-indigo-700 self-start sm:self-auto"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              View Full Screen
+            </button>
+          </div>
+
+          <!-- Clickable Thumbnail Strip -->
+          <div class="px-4 sm:px-6 pb-5 pt-1 bg-white">
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4" role="tablist" aria-label="Gallery thumbnails">
+              <button type="button" class="gallery-thumb relative aspect-[16/10] rounded-xl overflow-hidden border-2 border-brandBlue ring-2 ring-brandBlue/20 transition-all" data-thumb-index="0" aria-label="Show photo 1: Computer Lab & Practical Session">
+                <img src="classroom.jpg" alt="Thumbnail 1" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden absolute inset-0 flex items-center justify-center bg-blue-50 text-brandBlue font-extrabold text-xs">1</span>
+              </button>
+              <button type="button" class="gallery-thumb relative aspect-[16/10] rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all" data-thumb-index="1" aria-label="Show photo 2: Students & Faculty at Future Tech">
+                <img src="instructor.jpg" alt="Thumbnail 2" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden absolute inset-0 flex items-center justify-center bg-blue-50 text-brandBlue font-extrabold text-xs">2</span>
+              </button>
+              <button type="button" class="gallery-thumb relative aspect-[16/10] rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all" data-thumb-index="2" aria-label="Show photo 3: Hands-on Typing & Desktop Training">
+                <img src="handson.jpg" alt="Thumbnail 3" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden absolute inset-0 flex items-center justify-center bg-blue-50 text-brandBlue font-extrabold text-xs">3</span>
+              </button>
+              <button type="button" class="gallery-thumb relative aspect-[16/10] rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all" data-thumb-index="3" aria-label="Show photo 4: Guided 1-on-1 Lab Support">
+                <img src="guidedlab.jpg" alt="Thumbnail 4" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden absolute inset-0 flex items-center justify-center bg-blue-50 text-brandBlue font-extrabold text-xs">4</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. WHY CHOOSE US SECTION
+         ========================================================= -->
+    <section id="why-us" class="py-16 sm:py-20 bg-gradient-to-br from-slate-50 via-blue-50/40 to-indigo-50/50 border-t border-slate-100">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
           <span class="text-brandBlue font-bold text-sm uppercase tracking-wider">Why Future Tech?</span>
           <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
             Trusted Training Built for Real Careers
@@ -409,8 +826,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Trust Item 1 -->
-          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-            <div class="w-12 h-12 rounded-xl bg-navy-900 text-brandGold flex items-center justify-center mb-4">
+          <div class="reveal bg-white/95 rounded-3xl p-6 border border-blue-100 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-md hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brandBlue to-indigo-600 text-white flex items-center justify-center mb-4 shadow-md shadow-blue-500/20">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="8" r="7"></circle>
                 <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
@@ -421,8 +838,8 @@
           </div>
 
           <!-- Trust Item 2 -->
-          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-            <div class="w-12 h-12 rounded-xl bg-navy-900 text-brandGold flex items-center justify-center mb-4">
+          <div class="reveal bg-white/95 rounded-3xl p-6 border border-blue-100 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-md hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brandBlue to-indigo-600 text-white flex items-center justify-center mb-4 shadow-md shadow-blue-500/20">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                 <circle cx="8.5" cy="7" r="4"></circle>
@@ -434,8 +851,8 @@
           </div>
 
           <!-- Trust Item 3 -->
-          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-            <div class="w-12 h-12 rounded-xl bg-navy-900 text-brandGold flex items-center justify-center mb-4">
+          <div class="reveal bg-white/95 rounded-3xl p-6 border border-blue-100 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-md hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brandBlue to-indigo-600 text-white flex items-center justify-center mb-4 shadow-md shadow-blue-500/20">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                 <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -447,8 +864,8 @@
           </div>
 
           <!-- Trust Item 4 -->
-          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
-            <div class="w-12 h-12 rounded-xl bg-navy-900 text-brandGold flex items-center justify-center mb-4">
+          <div class="reveal bg-white/95 rounded-3xl p-6 border border-blue-100 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-md hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brandBlue to-indigo-600 text-white flex items-center justify-center mb-4 shadow-md shadow-blue-500/20">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
@@ -462,13 +879,107 @@
     </section>
 
     <!-- =========================================================
-         5. QUICK INQUIRY FORM (Zero-Backend WhatsApp Lead Flow)
+         7. INTERACTIVE FAQ ACCORDION
          ========================================================= -->
-    <section id="inquiry" class="py-16 sm:py-20 bg-navy-900 text-white">
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-100">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white text-navy-900 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="text-center mb-10 reveal">
+          <span class="text-brandBlue font-bold text-sm uppercase tracking-wider">Common Questions</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Quick answers for walk-in students and parents in Vijayapur.
+          </p>
+        </div>
+
+        <div class="space-y-3.5 reveal">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-slate-50/70 rounded-2xl border border-slate-200/80 overflow-hidden" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-navy-900 hover:bg-blue-50/50 transition-colors" aria-expanded="true">
+              <span>Who can join Future Tech Computer Institute?</span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-white border border-slate-200 text-brandBlue flex items-center justify-center shrink-0 text-lg font-bold" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 pb-5 text-sm sm:text-base text-slate-600">
+                  Our courses are open to <strong>10th, PUC, and Degree students</strong>, homemakers, business owners, and job seekers. No prior computer knowledge is required—we teach from basic to master level.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-slate-50/70 rounded-2xl border border-slate-200/80 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-navy-900 hover:bg-blue-50/50 transition-colors" aria-expanded="false">
+              <span>How does the ₹1300 Launch Offer work?</span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-white border border-slate-200 text-brandBlue flex items-center justify-center shrink-0 text-lg font-bold" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 pb-5 text-sm sm:text-base text-slate-600">
+                  Under our limited-time launch offer (valid <strong>1st December to 25th December 2026</strong>), you can enroll in any single listed course for just <strong>₹1300</strong>. Walk in or reserve your seat via WhatsApp before the offer closes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-slate-50/70 rounded-2xl border border-slate-200/80 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-navy-900 hover:bg-blue-50/50 transition-colors" aria-expanded="false">
+              <span>Is there a free demo class before enrolling?</span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-white border border-slate-200 text-brandBlue flex items-center justify-center shrink-0 text-lg font-bold" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 pb-5 text-sm sm:text-base text-slate-600">
+                  Yes! You can visit our institute at Talikoti Colour Plaza or submit the inquiry form below to attend a free demo session and explore our computer lab.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-slate-50/70 rounded-2xl border border-slate-200/80 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-navy-900 hover:bg-blue-50/50 transition-colors" aria-expanded="false">
+              <span>Do I get a certificate after completing my course?</span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-white border border-slate-200 text-brandBlue flex items-center justify-center shrink-0 text-lg font-bold" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 pb-5 text-sm sm:text-base text-slate-600">
+                  Yes, Future Tech Computer Institute is <strong>ISO 9001 Certified</strong>. Upon completing your course and practical assessment, you receive a recognized completion certificate.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-slate-50/70 rounded-2xl border border-slate-200/80 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-navy-900 hover:bg-blue-50/50 transition-colors" aria-expanded="false">
+              <span>What are the batch timings?</span>
+              <span class="faq-icon w-7 h-7 rounded-full bg-white border border-slate-200 text-brandBlue flex items-center justify-center shrink-0 text-lg font-bold" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <div class="faq-inner">
+                <p class="px-5 pb-5 text-sm sm:text-base text-slate-600">
+                  We offer flexible <strong>Morning, Afternoon, and Evening</strong> batches so you can easily attend around your school, college, or work schedule. Call <strong>9036580455</strong> to confirm the exact slot for your course.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. QUICK INQUIRY FORM (Zero-Backend WhatsApp Lead Flow)
+         ========================================================= -->
+    <section id="inquiry" class="py-16 sm:py-20 bg-gradient-to-br from-blue-50 via-sky-50/70 to-indigo-50/60 border-t border-blue-100/80">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="bg-white text-navy-900 rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_rgba(37,99,235,0.1)] border border-blue-100">
           <div class="text-center mb-8">
-            <span class="inline-block bg-brandGold text-navy-900 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            <span class="inline-block bg-gradient-to-r from-amber-200 to-brandGold text-navy-900 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-3">
               Free Demo Class &amp; Callback
             </span>
             <h2 class="text-2xl sm:text-3xl font-extrabold">Book Your ₹1300 Launch Offer</h2>
@@ -490,7 +1001,7 @@
                   name="fullName"
                   required
                   placeholder="Enter your name"
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
                 />
               </div>
 
@@ -506,7 +1017,7 @@
                   required
                   pattern="[0-9]{10}"
                   placeholder="10-digit mobile number"
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
                 />
               </div>
             </div>
@@ -521,7 +1032,7 @@
                   id="courseSelect"
                   name="courseSelect"
                   required
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
                 >
                   <option value="Not sure yet">Not sure yet (Need guidance)</option>
                   <option value="MS-Office">MS-Office</option>
@@ -549,7 +1060,7 @@
                   id="batchSelect"
                   name="batchSelect"
                   required
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 focus:bg-white focus:border-brandBlue transition-colors"
                 >
                   <option value="Morning">Morning</option>
                   <option value="Afternoon">Afternoon</option>
@@ -570,7 +1081,7 @@
 
             <button
               type="submit"
-              class="w-full inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-green-700 text-white font-extrabold text-base py-4 rounded-xl shadow-md transition-colors"
+              class="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-600 to-whatsapp hover:from-emerald-700 hover:to-green-700 text-white font-extrabold text-base py-4 rounded-xl shadow-lg shadow-emerald-600/20 transition-all"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.4z"/>
@@ -583,14 +1094,14 @@
     </section>
 
     <!-- =========================================================
-         6. WALK-IN LOCATION & FOOTER
+         9. WALK-IN LOCATION & EMBEDDED MAP
          ========================================================= -->
-    <section id="contact" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
+    <section id="contact" class="py-16 sm:py-20 bg-gradient-to-b from-white to-slate-50 border-t border-slate-100">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
 
           <!-- Contact Details -->
-          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] flex flex-col justify-between">
             <div>
               <span class="text-brandBlue font-bold text-sm uppercase tracking-wider">Walk In Today</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1 mb-6">
@@ -600,7 +1111,7 @@
               <div class="space-y-5 text-slate-700">
                 <!-- Address -->
                 <div class="flex items-start gap-3.5">
-                  <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center shrink-0">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-50 to-sky-100 text-brandBlue border border-blue-200/60 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                       <circle cx="12" cy="10" r="3"></circle>
@@ -618,7 +1129,7 @@
 
                 <!-- Phones -->
                 <div class="flex items-start gap-3.5">
-                  <div class="w-10 h-10 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center shrink-0">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-50 to-sky-100 text-brandBlue border border-blue-200/60 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                     </svg>
@@ -639,7 +1150,7 @@
               href="https://www.google.com/maps/search/?api=1&query=Talikoti+Colour+Plaza+Old+Adath+Bazar+S.S.+Road+Vijayapur+586101"
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-8 w-full inline-flex items-center justify-center gap-2 bg-brandBlue hover:bg-navy-800 text-white font-bold text-sm py-3.5 rounded-xl transition-colors shadow-sm"
+              class="mt-8 w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-md shadow-blue-600/20"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
@@ -649,7 +1160,7 @@
           </div>
 
           <!-- Responsive Map Card -->
-          <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm min-h-[320px] flex">
+          <div class="lg:col-span-7 bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] min-h-[320px] flex">
             <iframe
               title="Location Map for Future Tech Computer Institute, Talikoti Colour Plaza, S.S. Road, Vijayapur"
               src="https://maps.google.com/maps?q=Talikoti%20Colour%20Plaza%20S.S.%20Road%20Vijayapur%20586101&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -664,25 +1175,39 @@
     </section>
   </main>
 
-  <!-- Copyright Footer -->
-  <footer class="bg-navy-900 text-slate-300 text-sm py-8 px-4">
+  <!-- Clean Light Copyright Footer -->
+  <footer class="bg-gradient-to-r from-slate-50 via-white to-blue-50/60 border-t border-slate-200 text-slate-600 text-sm py-8 px-4">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
-        <p class="font-bold text-white">Future Tech Computer Institute</p>
-        <p class="text-xs text-slate-400 mt-0.5">Learn Today, Lead Tomorrow &bull; ISO 9001 Certified &bull; Vijayapur-586101</p>
+        <p class="font-extrabold text-navy-900">Future Tech Computer Institute</p>
+        <p class="text-xs text-slate-500 mt-0.5">Learn Today, Lead Tomorrow &bull; ISO 9001 Certified &bull; Vijayapur-586101</p>
       </div>
-      <p class="text-xs text-slate-400">&copy; 2026 Future Tech Computer Institute. All rights reserved.</p>
+      <p class="text-xs text-slate-500">&copy; 2026 Future Tech Computer Institute. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- =========================================================
-       7. MOBILE STICKY BOTTOM ACTION BAR
+       10. FLOATING UTILITIES
+           - Back to Top button (appears after scrolling down)
+           - Mobile sticky bottom action bar
        ========================================================= -->
-  <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] px-3 py-2.5">
+  <button
+    id="backToTopBtn"
+    type="button"
+    class="opacity-0 pointer-events-none fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-r from-brandBlue to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg shadow-blue-600/30 flex items-center justify-center transition-all duration-300 hover:-translate-y-1"
+    aria-label="Back to top"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] px-3 py-2.5">
     <div class="grid grid-cols-2 gap-2.5">
       <a
         href="tel:+919036580455"
-        class="inline-flex items-center justify-center gap-2 bg-brandBlue active:bg-navy-800 text-white font-bold text-sm py-3 rounded-xl"
+        class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brandBlue to-indigo-600 active:from-blue-700 active:to-indigo-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm"
         aria-label="Call 9036580455"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
@@ -694,7 +1219,7 @@
         href="https://wa.me/919036580455?text=Hi%20Future%20Tech%20Computer%20Institute%2C%20I%20want%20details%20about%20the%20%E2%82%B91300%20launch%20offer."
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 bg-whatsapp active:bg-green-700 text-white font-bold text-sm py-3 rounded-xl"
+        class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-whatsapp active:from-emerald-700 active:to-green-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm"
         aria-label="WhatsApp Future Tech Computer Institute"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -706,82 +1231,598 @@
   </div>
 
   <!-- =========================================================
-       INTERACTIVE JAVASCRIPT (Course Auto-Select & WhatsApp Form)
+       LIGHTBOX MODAL FOR GALLERY
+       ========================================================= -->
+  <div
+    id="lightboxModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxCaption"
+  >
+    <!-- Close Button -->
+    <button
+      id="lightboxClose"
+      type="button"
+      class="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      aria-label="Close photo preview"
+    >
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Previous Button -->
+    <button
+      id="lightboxPrev"
+      type="button"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      aria-label="Previous photo"
+    >
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Next Button -->
+    <button
+      id="lightboxNext"
+      type="button"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors"
+      aria-label="Next photo"
+    >
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Image Container -->
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+      <img
+        id="lightboxImage"
+        src=""
+        alt=""
+        class="max-h-[75vh] w-auto rounded-2xl shadow-2xl object-contain bg-slate-900"
+      />
+      <p id="lightboxCaption" class="mt-4 text-white text-center font-semibold text-base sm:text-lg"></p>
+      <p id="lightboxCounter" class="text-slate-300 text-xs mt-1"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+       - Mobile Drawer Menu
+       - Scroll Progress Bar & Back to Top
+       - Scroll-Spy Active Navigation
+       - IntersectionObserver Scroll-Reveal
+       - Hero Highlight Slideshow (Auto + Swipe + Pause on Hover)
+       - Course Explorer Filter Tabs & Auto-Select Demo
+       - Gallery Slideshow + Thumbnail Strip + Lightbox
+       - FAQ Accordion
+       - WhatsApp Inquiry Form
        ========================================================= -->
   <script>
-    // Handle "Book Free Demo" buttons: scroll to form and auto-select the course
-    document.querySelectorAll('.book-demo-btn').forEach(function (button) {
-      button.addEventListener('click', function () {
-        const selectedCourse = this.getAttribute('data-course');
-        const courseSelect = document.getElementById('courseSelect');
-        const inquirySection = document.getElementById('inquiry');
+    (function () {
+      'use strict';
 
-        if (courseSelect && selectedCourse) {
-          courseSelect.value = selectedCourse;
-        }
-        if (inquirySection) {
-          inquirySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        // Focus name field after scroll for fast entry
-        setTimeout(function () {
-          document.getElementById('fullName').focus({ preventScroll: true });
-        }, 500);
+      /* -----------------------------------------
+         1. MOBILE NAVIGATION DRAWER
+         ----------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        mobileDrawer.classList.toggle('hidden', !open);
+        menuIconOpen.classList.toggle('hidden', open);
+        menuIconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isOpen = mobileDrawer.classList.contains('hidden');
+        setMobileMenu(isOpen);
       });
-    });
 
-    // Handle Quick Inquiry Form submission -> Open pre-filled WhatsApp message
-    document.getElementById('inquiryForm').addEventListener('submit', function (event) {
-      event.preventDefault();
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
 
-      const fullName = document.getElementById('fullName').value.trim();
-      const phoneNumber = document.getElementById('phoneNumber').value.trim();
-      const course = document.getElementById('courseSelect').value;
-      const batch = document.getElementById('batchSelect').value;
+      /* -----------------------------------------
+         2. SCROLL PROGRESS BAR & BACK TO TOP
+         ----------------------------------------- */
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      const backToTopBtn = document.getElementById('backToTopBtn');
 
-      const formError = document.getElementById('formError');
-      const formSuccess = document.getElementById('formSuccess');
-      const manualLink = document.getElementById('manualWhatsAppLink');
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        scrollProgressBar.style.width = percent + '%';
 
-      // Reset messages
-      formError.classList.add('hidden');
-      formSuccess.classList.add('hidden');
-
-      // Simple client-side validation
-      if (!fullName) {
-        formError.textContent = 'Please enter your full name.';
-        formError.classList.remove('hidden');
-        document.getElementById('fullName').focus();
-        return;
+        if (scrollTop > 420) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+          backToTopBtn.classList.add('opacity-100');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+          backToTopBtn.classList.remove('opacity-100');
+        }
       }
 
-      if (!/^[0-9]{10}$/.test(phoneNumber)) {
-        formError.textContent = 'Please enter a valid 10-digit mobile number.';
-        formError.classList.remove('hidden');
-        document.getElementById('phoneNumber').focus();
-        return;
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* -----------------------------------------
+         3. SCROLL-SPY ACTIVE NAVIGATION LINKS
+         ----------------------------------------- */
+      const navLinks = document.querySelectorAll('.nav-link');
+      const spySectionIds = ['top', 'courses', 'gallery', 'why-us', 'faq', 'contact'];
+
+      function setActiveNav(id) {
+        navLinks.forEach(function (link) {
+          const isMatch = link.getAttribute('data-nav-link') === id;
+          if (isMatch) {
+            link.classList.add('bg-white', 'text-brandBlue', 'shadow-sm');
+            link.classList.remove('text-slate-700');
+          } else {
+            link.classList.remove('bg-white', 'text-brandBlue', 'shadow-sm');
+            link.classList.add('text-slate-700');
+          }
+        });
       }
 
-      // Build pre-filled WhatsApp message
-      const message =
-        `Hi Future Tech Computer Institute, I want to book a Free Demo under the ₹1300 launch offer.\n` +
-        `Name: ${fullName}\n` +
-        `Phone: ${phoneNumber}\n` +
-        `Course: ${course}\n` +
-        `Preferred Batch: ${batch}`;
+      if ('IntersectionObserver' in window) {
+        const spyObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActiveNav(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px', threshold: 0.05 }
+        );
 
-      const whatsappUrl = `https://wa.me/919036580455?text=${encodeURIComponent(message)}`;
-
-      // Update fallback link & show confirmation
-      manualLink.href = whatsappUrl;
-      formSuccess.classList.remove('hidden');
-
-      // Open WhatsApp in a new tab
-      try {
-        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        // Fallback link is already displayed inside formSuccess
+        spySectionIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) spyObserver.observe(el);
+        });
       }
-    });
+      setActiveNav('top');
+
+      /* -----------------------------------------
+         4. INTERSECTION OBSERVER SCROLL REVEAL
+         ----------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      /* -----------------------------------------
+         5. HERO HIGHLIGHT SLIDESHOW
+         ----------------------------------------- */
+      const heroSlides = document.querySelectorAll('.hero-slide');
+      const heroDots = document.querySelectorAll('.hero-dot');
+      const heroCarousel = document.getElementById('heroCarousel');
+      let heroIndex = 0;
+      let heroTimer = null;
+
+      function showHeroSlide(index) {
+        heroIndex = (index + heroSlides.length) % heroSlides.length;
+
+        heroSlides.forEach(function (slide, i) {
+          const active = i === heroIndex;
+          slide.setAttribute('aria-hidden', String(!active));
+          if (active) {
+            slide.classList.remove('opacity-0', 'pointer-events-none', 'absolute', 'inset-0', 'translate-x-6');
+            slide.classList.add('opacity-100', 'translate-x-0');
+          } else {
+            slide.classList.add('opacity-0', 'pointer-events-none', 'absolute', 'inset-0', 'translate-x-6');
+            slide.classList.remove('opacity-100', 'translate-x-0');
+          }
+        });
+
+        heroDots.forEach(function (dot, i) {
+          const active = i === heroIndex;
+          dot.setAttribute('aria-selected', String(active));
+          if (active) {
+            dot.classList.add('w-7', 'bg-brandBlue');
+            dot.classList.remove('w-2.5', 'bg-slate-300');
+          } else {
+            dot.classList.remove('w-7', 'bg-brandBlue');
+            dot.classList.add('w-2.5', 'bg-slate-300');
+          }
+        });
+      }
+
+      function startHeroAuto() {
+        stopHeroAuto();
+        heroTimer = setInterval(function () {
+          showHeroSlide(heroIndex + 1);
+        }, 4800);
+      }
+
+      function stopHeroAuto() {
+        if (heroTimer) {
+          clearInterval(heroTimer);
+          heroTimer = null;
+        }
+      }
+
+      document.getElementById('heroPrevBtn').addEventListener('click', function () {
+        showHeroSlide(heroIndex - 1);
+        startHeroAuto();
+      });
+
+      document.getElementById('heroNextBtn').addEventListener('click', function () {
+        showHeroSlide(heroIndex + 1);
+        startHeroAuto();
+      });
+
+      heroDots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          const idx = parseInt(this.getAttribute('data-hero-dot'), 10) || 0;
+          showHeroSlide(idx);
+          startHeroAuto();
+        });
+      });
+
+      heroCarousel.addEventListener('mouseenter', stopHeroAuto);
+      heroCarousel.addEventListener('mouseleave', startHeroAuto);
+
+      // Mobile touch swipe for Hero Slideshow
+      let heroTouchStartX = 0;
+      heroCarousel.addEventListener('touchstart', function (e) {
+        heroTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      heroCarousel.addEventListener('touchend', function (e) {
+        const diff = e.changedTouches[0].screenX - heroTouchStartX;
+        if (Math.abs(diff) > 45) {
+          showHeroSlide(diff < 0 ? heroIndex + 1 : heroIndex - 1);
+          startHeroAuto();
+        }
+      }, { passive: true });
+
+      startHeroAuto();
+
+      /* -----------------------------------------
+         6. COURSE EXPLORER FILTER TABS
+         ----------------------------------------- */
+      const filterBtns = document.querySelectorAll('.course-filter-btn');
+      const courseCards = document.querySelectorAll('.course-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = this.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            if (active) {
+              b.className = 'course-filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-gradient-to-r from-brandBlue to-indigo-600 text-white shadow-md shadow-blue-600/20';
+            } else {
+              b.className = 'course-filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:text-brandBlue';
+            }
+          });
+
+          courseCards.forEach(function (card) {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Handle "Book Free Demo" buttons: scroll to form and auto-select course
+      document.querySelectorAll('.book-demo-btn').forEach(function (button) {
+        button.addEventListener('click', function () {
+          const selectedCourse = this.getAttribute('data-course');
+          const courseSelect = document.getElementById('courseSelect');
+          const inquirySection = document.getElementById('inquiry');
+
+          if (courseSelect && selectedCourse) {
+            courseSelect.value = selectedCourse;
+          }
+          if (inquirySection) {
+            inquirySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          setTimeout(function () {
+            document.getElementById('fullName').focus({ preventScroll: true });
+          }, 500);
+        });
+      });
+
+      /* -----------------------------------------
+         7. INTERACTIVE GALLERY SLIDESHOW & LIGHTBOX
+         ----------------------------------------- */
+      const galleryItems = [
+        {
+          src: 'classroom.jpg',
+          alt: 'Students practicing on computers in the Future Tech Computer Institute lab',
+          caption: 'Computer Lab & Practical Session',
+        },
+        {
+          src: 'instructor.jpg',
+          alt: 'Instructor and students posing inside Future Tech Computer Institute',
+          caption: 'Students & Faculty at Future Tech',
+        },
+        {
+          src: 'handson.jpg',
+          alt: 'Student practicing typing on a desktop computer',
+          caption: 'Hands-on Typing & Desktop Training',
+        },
+        {
+          src: 'guidedlab.jpg',
+          alt: 'Instructor assisting students at their computer workstations',
+          caption: 'Guided 1-on-1 Lab Support',
+        },
+      ];
+
+      const galleryStage = document.getElementById('galleryStage');
+      const galleryMainImg = document.getElementById('galleryMainImg');
+      const galleryMainFallback = document.getElementById('galleryMainFallback');
+      const galleryFallbackTitle = document.getElementById('galleryFallbackTitle');
+      const galleryMainCaption = document.getElementById('galleryMainCaption');
+      const galleryCounterBadge = document.getElementById('galleryCounterBadge');
+      const galleryAutoBtn = document.getElementById('galleryAutoBtn');
+      const galleryAutoLabel = document.getElementById('galleryAutoLabel');
+      const galleryThumbs = document.querySelectorAll('.gallery-thumb');
+
+      let currentGalleryIndex = 0;
+      let galleryPlaying = true;
+      let galleryTimer = null;
+
+      galleryMainImg.addEventListener('error', function () {
+        galleryMainImg.classList.add('hidden');
+        galleryMainFallback.classList.remove('hidden');
+      });
+
+      function updateGallerySlide(index) {
+        currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[currentGalleryIndex];
+
+        galleryMainImg.classList.remove('hidden');
+        galleryMainFallback.classList.add('hidden');
+        galleryMainImg.src = item.src;
+        galleryMainImg.alt = item.alt;
+        galleryMainImg.classList.toggle('object-top', currentGalleryIndex === 1);
+        galleryFallbackTitle.textContent = 'Photo: ' + item.src;
+        galleryMainCaption.textContent = item.caption;
+        galleryCounterBadge.textContent = `${currentGalleryIndex + 1} / ${galleryItems.length}`;
+
+        galleryThumbs.forEach(function (thumb, i) {
+          const active = i === currentGalleryIndex;
+          if (active) {
+            thumb.classList.add('border-brandBlue', 'ring-2', 'ring-brandBlue/20');
+            thumb.classList.remove('border-transparent', 'opacity-70');
+          } else {
+            thumb.classList.remove('border-brandBlue', 'ring-2', 'ring-brandBlue/20');
+            thumb.classList.add('border-transparent', 'opacity-70');
+          }
+        });
+      }
+
+      function startGalleryAuto() {
+        stopGalleryAuto();
+        if (!galleryPlaying) return;
+        galleryTimer = setInterval(function () {
+          updateGallerySlide(currentGalleryIndex + 1);
+        }, 4500);
+      }
+
+      function stopGalleryAuto() {
+        if (galleryTimer) {
+          clearInterval(galleryTimer);
+          galleryTimer = null;
+        }
+      }
+
+      document.getElementById('galleryPrevBtn').addEventListener('click', function () {
+        updateGallerySlide(currentGalleryIndex - 1);
+        startGalleryAuto();
+      });
+      document.getElementById('galleryNextBtn').addEventListener('click', function () {
+        updateGallerySlide(currentGalleryIndex + 1);
+        startGalleryAuto();
+      });
+
+      galleryAutoBtn.addEventListener('click', function () {
+        galleryPlaying = !galleryPlaying;
+        galleryAutoLabel.textContent = galleryPlaying ? 'Pause' : 'Play';
+        galleryAutoBtn.setAttribute('aria-label', galleryPlaying ? 'Pause gallery slideshow' : 'Play gallery slideshow');
+        if (galleryPlaying) {
+          startGalleryAuto();
+        } else {
+          stopGalleryAuto();
+        }
+      });
+
+      galleryThumbs.forEach(function (thumb) {
+        thumb.addEventListener('click', function () {
+          const idx = parseInt(this.getAttribute('data-thumb-index'), 10) || 0;
+          updateGallerySlide(idx);
+          startGalleryAuto();
+        });
+      });
+
+      // Touch swipe for Gallery Stage
+      let galleryTouchStartX = 0;
+      galleryStage.addEventListener('touchstart', function (e) {
+        galleryTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      galleryStage.addEventListener('touchend', function (e) {
+        const diff = e.changedTouches[0].screenX - galleryTouchStartX;
+        if (Math.abs(diff) > 45) {
+          updateGallerySlide(diff < 0 ? currentGalleryIndex + 1 : currentGalleryIndex - 1);
+          startGalleryAuto();
+        }
+      }, { passive: true });
+
+      startGalleryAuto();
+
+      // Lightbox Modal
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+
+      function updateLightbox(index) {
+        updateGallerySlide(index);
+        const item = galleryItems[currentGalleryIndex];
+        lightboxImage.src = item.src;
+        lightboxImage.alt = item.alt;
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = `${currentGalleryIndex + 1} / ${galleryItems.length}`;
+      }
+
+      function openLightbox(index) {
+        stopGalleryAuto();
+        updateLightbox(index);
+        lightboxModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        startGalleryAuto();
+      }
+
+      document.getElementById('galleryMainTrigger').addEventListener('click', function () {
+        openLightbox(currentGalleryIndex);
+      });
+      document.getElementById('galleryExpandBtn').addEventListener('click', function () {
+        openLightbox(currentGalleryIndex);
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', function () {
+        updateLightbox(currentGalleryIndex - 1);
+      });
+      lightboxNext.addEventListener('click', function () {
+        updateLightbox(currentGalleryIndex + 1);
+      });
+
+      lightboxModal.addEventListener('click', function (event) {
+        if (event.target === lightboxModal) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (lightboxModal.classList.contains('hidden')) return;
+        if (event.key === 'Escape') {
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft') {
+          updateLightbox(currentGalleryIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          updateLightbox(currentGalleryIndex + 1);
+        }
+      });
+
+      /* -----------------------------------------
+         8. FAQ ACCORDION
+         ----------------------------------------- */
+      document.querySelectorAll('.faq-item').forEach(function (item) {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', function () {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          // Close siblings for clean single-open feel
+          document.querySelectorAll('.faq-item').forEach(function (other) {
+            other.setAttribute('data-open', 'false');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      /* -----------------------------------------
+         9. QUICK INQUIRY FORM -> WHATSAPP
+         ----------------------------------------- */
+      document.getElementById('inquiryForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const phoneNumber = document.getElementById('phoneNumber').value.trim();
+        const course = document.getElementById('courseSelect').value;
+        const batch = document.getElementById('batchSelect').value;
+
+        const formError = document.getElementById('formError');
+        const formSuccess = document.getElementById('formSuccess');
+        const manualLink = document.getElementById('manualWhatsAppLink');
+
+        formError.classList.add('hidden');
+        formSuccess.classList.add('hidden');
+
+        if (!fullName) {
+          formError.textContent = 'Please enter your full name.';
+          formError.classList.remove('hidden');
+          document.getElementById('fullName').focus();
+          return;
+        }
+
+        if (!/^[0-9]{10}$/.test(phoneNumber)) {
+          formError.textContent = 'Please enter a valid 10-digit mobile number.';
+          formError.classList.remove('hidden');
+          document.getElementById('phoneNumber').focus();
+          return;
+        }
+
+        const message =
+          `Hi Future Tech Computer Institute, I want to book a Free Demo under the ₹1300 launch offer.\n` +
+          `Name: ${fullName}\n` +
+          `Phone: ${phoneNumber}\n` +
+          `Course: ${course}\n` +
+          `Preferred Batch: ${batch}`;
+
+        const whatsappUrl = `https://wa.me/919036580455?text=${encodeURIComponent(message)}`;
+
+        manualLink.href = whatsappUrl;
+        formSuccess.classList.remove('hidden');
+
+        try {
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          // Fallback link is already visible inside formSuccess
+        }
+      });
+    })();
   </script>
 </body>
 </html>
